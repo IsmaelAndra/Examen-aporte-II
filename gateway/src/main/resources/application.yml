@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway.server.webmvc:
+      routesMap:
+        clientes-service:
+          uri: lb://clientes-service
+          predicates:
+            - Path=/api/clientes/**
+        productos-service:
+          uri: lb://productos-service
+          predicates:
+            - Path=/api/productos/**
+        pedidos-service:
+          uri: lb://pedidos-service
+          predicates:
+            - Path=/api/pedidos/**
+
+server:
+  port: 8080
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
